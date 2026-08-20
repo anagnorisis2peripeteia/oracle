@@ -21,6 +21,7 @@ JSON5 parsing, so trailing commas and comments are allowed.
   },
 
   browser: {
+    transport: "auto", // auto | cdp | playwright-mcp
     chromeProfile: "Default",
     chromePath: null,
     chromeCookiePath: null,

@@ -85,6 +85,7 @@ See [OpenAI / Azure / OpenRouter](openai-endpoints.md) and [OpenRouter](openrout
 | `--browser-manual-login`                                                       | Use persistent profile + manual login (no Keychain).                                                                         |
 | `--browser-cookie-sync`                                                        | Explicitly copy cookies from live Chrome; prefer manual login because token rotation can invalidate the live session.        |
 | `--browser-attach-running`                                                     | Attach to your already-running Chrome via DevTools.                                                                          |
+| `--browser-transport <auto\|cdp\|playwright-mcp>`                              | Use the Playwright extension when its token exists, or select one transport explicitly.                                      |
 | `--browser-tab <ref>`                                                          | Reuse an existing tab (`current`, id, URL, title substring).                                                                 |
 | `--browser-thinking-time <light\|standard\|extended\|extra-high\|pro\|heavy>`  | Effort intensity; `pro` selects the Pro tier and fails closed if unconfirmed, other unmatched tiers keep the current effort. |
 | `--browser-research deep`                                                      | Activate Deep Research mode.                                                                                                 |
@@ -143,6 +144,8 @@ See [Browser Mode](browser-mode.md) for usage.
 | `ORACLE_BROWSER_COOKIES_JSON`       | Inline ChatGPT cookies (JSON / base64).                 |
 | `ORACLE_BROWSER_COOKIES_FILE`       | Path to cookies JSON.                                   |
 | `ORACLE_BROWSER_ATTACHMENT_TIMEOUT` | Attachment upload/readiness timeout for browser mode.   |
+| `PLAYWRIGHT_MCP_EXTENSION_TOKEN`    | Connect without a Playwright extension approval page.   |
+| `ORACLE_PLAYWRIGHT_MCP_TOKEN_FILE`  | Override the default extension token file.              |
 | `ORACLE_CHATGPT_ACCOUNT_EMAIL`      | Exact saved account for the Welcome back picker.        |
 
 ## See also

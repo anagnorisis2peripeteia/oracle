@@ -9,7 +9,7 @@ import {
   DEFAULT_MAX_CONCURRENT_CHATGPT_TABS,
   normalizeMaxConcurrentTabs,
 } from "./tabLeaseRegistry.js";
-import type { BrowserAutomationConfig, ResolvedBrowserConfig } from "./types.js";
+import type { BrowserAutomationConfig, BrowserTransport, ResolvedBrowserConfig } from "./types.js";
 import { normalizeChatgptUrl } from "./utils.js";
 import os from "node:os";
 import path from "node:path";
@@ -27,6 +27,7 @@ export const DEFAULT_CHATGPT_COOKIE_NAMES = [
 ];
 
 export const DEFAULT_BROWSER_CONFIG: ResolvedBrowserConfig = {
+  transport: "auto",
   chromeProfile: null,
   chromePath: null,
   chromeCookiePath: null,
@@ -106,6 +107,7 @@ export function resolveBrowserConfig(
   return {
     ...DEFAULT_BROWSER_CONFIG,
     ...config,
+    transport: normalizeBrowserTransport(config?.transport ?? process.env.ORACLE_BROWSER_TRANSPORT),
     url: normalizedUrl,
     chatgptUrl: normalizedUrl,
     timeoutMs: config?.timeoutMs ?? defaultTimeoutMs,
@@ -159,6 +161,10 @@ export function resolveBrowserConfig(
     manualLoginCookieSync:
       config?.manualLoginCookieSync ?? DEFAULT_BROWSER_CONFIG.manualLoginCookieSync,
   };
+}
+
+function normalizeBrowserTransport(value: unknown): BrowserTransport {
+  return value === "cdp" || value === "playwright-mcp" ? value : "auto";
 }
 
 function normalizeResearchMode(value: unknown): "off" | "deep" {

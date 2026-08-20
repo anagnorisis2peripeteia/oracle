@@ -12,6 +12,7 @@ import type {
   BrowserArchiveMode,
   BrowserModelStrategy,
   BrowserResearchMode,
+  BrowserTransport,
 } from "../browser/types.js";
 import type { CookieParam } from "../browser/types.js";
 import { getOracleHomeDir } from "../oracleHome.js";
@@ -56,6 +57,7 @@ const BROWSER_MODEL_LABELS: [ModelName, string][] = [
 ];
 
 export interface BrowserFlagOptions {
+  browserTransport?: BrowserTransport;
   browserChromeProfile?: string;
   browserChromePath?: string;
   browserCookiePath?: string;
@@ -235,6 +237,7 @@ export async function buildBrowserConfig(
       : mapModelToBrowserLabel(options.model);
 
   return {
+    transport: options.browserTransport,
     chromeProfile: options.copyProfile
       ? (options.browserChromeProfile ?? null)
       : (options.browserChromeProfile ?? DEFAULT_CHROME_PROFILE),

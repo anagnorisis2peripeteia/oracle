@@ -1,7 +1,8 @@
 # Browser Mode
 
-Oracle’s `--engine browser` supports three different execution paths:
+Oracle’s `--engine browser` supports four different execution paths:
 
+- **ChatGPT Playwright extension mode** (GPT-\* models): Oracle opens a dedicated tab in your signed-in Chrome session through the Playwright MCP extension.
 - **ChatGPT launcher mode** (GPT-\* models): Oracle launches Chrome itself and drives the ChatGPT web UI over CDP.
 - **ChatGPT attach-running mode** (GPT-\* models): Oracle attaches to your already-running local Chrome session through Chrome’s local remote-debugging toggle, opens a dedicated tab, and leaves the browser process/profile alone.
 - **Gemini web mode** (Gemini models): talks directly to `gemini.google.com` using your signed-in Chrome cookies (no ChatGPT automation).
@@ -11,6 +12,27 @@ If you’re running Gemini, also see `docs/gemini.md`.
 `oracle --engine browser` routes the assembled prompt bundle through the ChatGPT web UI instead of the Responses API. (Legacy `--browser` still maps to `--engine browser`, but it will be removed.) If you omit `--engine`, Oracle first honors `ORACLE_ENGINE`, then any `engine` value in the effective config, including project `.oracle/config.json` files layered over `~/.oracle/config.json`. It auto-picks API when `OPENAI_API_KEY` is available and falls back to browser otherwise. The CLI writes the same session metadata/logs as API runs. Use `--browser-manual-login` for the recommended persistent automation profile, or supply inline cookies. A plain launcher run still uses a temporary Chrome profile, but it no longer copies cookies from your live Chrome profile unless you explicitly opt in.
 
 `--preview` now works with `--engine browser`: it renders the composed prompt, lists which files would be uploaded vs inlined, and shows the bundle location when bundling is enabled, without launching Chrome.
+
+## Quick example: use your signed-in Chrome session
+
+Install the Playwright MCP Chrome extension. Copy its connection token into this owner-only file:
+
+```bash
+mkdir -p ~/.oracle
+printf '%s\n' '<extension-token>' > ~/.oracle/playwright-extension-token
+chmod 600 ~/.oracle/playwright-extension-token
+
+oracle --engine browser \
+  --model gpt-5.6-sol \
+  --browser-thinking-time light \
+  -p "Review this change"
+```
+
+Oracle selects this transport automatically when the token file or `PLAYWRIGHT_MCP_EXTENSION_TOKEN` exists. Use `--browser-transport cdp` to select the existing CDP path. Use `--browser-transport playwright-mcp` to require the extension path.
+
+The extension approval page is not shown when the token matches the current extension token. Regenerating the token invalidates the saved token. Replace the token file after regeneration.
+
+This transport supports normal prompts, follow-ups, model selection, effort selection, and file attachments. Deep Research and image generation still require `--browser-transport cdp`.
 
 ## Quick example: browser mode with custom cookies
 
@@ -77,6 +99,7 @@ Notes:
 
 1. **Prompt assembly** – we reuse the normal prompt builder (`buildPrompt`) and the markdown renderer. Browser mode pastes the system + user text (no special markers) into the ChatGPT composer and, by default, pastes resolved file contents inline until the total pasted content reaches ~60k characters (then switches to uploads).
 2. **Automation stack** – code lives under `src/browser/`:
+   - Playwright extension mode uses the official Playwright extension relay. Oracle then drives the signed-in Chrome tab directly.
    - Launcher mode starts Chrome via `chrome-launcher` and connects with `chrome-remote-interface`.
    - Attach-running mode reads local `DevToolsActivePort` metadata for the selected local port, connects to the browser websocket, opens a dedicated tab, and reuses the same DOM automation/capture flow against that attached browser.
    - Launcher mode can optionally copy cookies from the requested browser profile via Oracle’s built-in cookie reader (Keychain/DPAPI aware), but this requires `--browser-cookie-sync` or `browser.cookieSync=true`.
@@ -91,6 +114,7 @@ Notes:
 ### CLI Options
 
 - `--engine browser`: enables browser mode (legacy `--browser` remains as an alias for now). Without `--engine`, Oracle chooses API when `OPENAI_API_KEY` exists, otherwise browser.
+- `--browser-transport <auto|cdp|playwright-mcp>`: select the Chrome transport. `auto` uses the Playwright extension when its token exists. Otherwise, it uses CDP.
 - `--browser-chrome-profile`: selects the cookie source profile when copying is explicitly enabled. `--browser-chrome-path` overrides the launched Chrome/Chromium binary.
 - `--browser-cookie-path`: explicit path to the Chrome/Chromium/Edge `Cookies` SQLite DB. Handy when you launch a fork via `--browser-chrome-path` and want to copy its session cookies; see [docs/chromium-forks.md](chromium-forks.md) for examples.
 - `--browser-attach-running`: attach to a local already-running browser instead of launching Chrome directly. Defaults to `127.0.0.1:9222`; combine with `--remote-chrome <host:port>` to use a different local attach hint.

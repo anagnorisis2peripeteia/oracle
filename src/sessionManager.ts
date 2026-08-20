@@ -9,6 +9,7 @@ import type {
   BrowserArchiveResult,
   BrowserModelStrategy,
   BrowserResearchMode,
+  BrowserTransport,
   CookieParam,
 } from "./browser/types.js";
 import type {
@@ -31,6 +32,7 @@ import { getOracleHomeDir } from "./oracleHome.js";
 export type SessionMode = "api" | "browser";
 
 export interface BrowserSessionConfig {
+  transport?: BrowserTransport;
   chromeProfile?: string | null;
   chromePath?: string | null;
   chromeCookiePath?: string | null;
@@ -88,7 +90,7 @@ export interface BrowserSessionConfig {
 }
 
 export interface BrowserRuntimeMetadata {
-  browserTransport?: "cdp";
+  browserTransport?: "cdp" | "playwright-mcp";
   chromePid?: number;
   chromePort?: number;
   chromeHost?: string;

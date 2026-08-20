@@ -7,9 +7,11 @@ import type {
   BrowserArchiveMode,
   BrowserModelStrategy,
   BrowserResearchMode,
+  BrowserTransport,
 } from "../browser/types.js";
 
 export interface BrowserDefaultsOptions {
+  browserTransport?: BrowserTransport;
   chatgptUrl?: string;
   browserUrl?: string;
   browserChromeProfile?: string;
@@ -61,6 +63,10 @@ export function applyBrowserDefaultsFromConfig(
     (isUnset("browserAttachRunning") && browser.attachRunning === true);
   const currentModelRequestedByCli =
     options.browserModelStrategy === "current" && getSource("browserModelStrategy") === "cli";
+
+  if (isUnset("browserTransport") && browser.transport !== undefined) {
+    options.browserTransport = browser.transport;
+  }
 
   const configuredChatgptUrl = browser.chatgptUrl ?? browser.url;
   const cliChatgptSet = options.chatgptUrl !== undefined || options.browserUrl !== undefined;

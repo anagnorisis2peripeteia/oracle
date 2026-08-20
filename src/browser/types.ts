@@ -13,6 +13,7 @@ export type CookieParam = Protocol.Network.CookieParam;
 export type BrowserModelStrategy = "select" | "current" | "ignore";
 export type BrowserResearchMode = "off" | "deep";
 export type BrowserArchiveMode = "auto" | "always" | "never";
+export type BrowserTransport = "auto" | "cdp" | "playwright-mcp";
 
 export type BrowserLogger = ((message: string) => void) & {
   verbose?: boolean;
@@ -62,6 +63,7 @@ export interface SavedBrowserFile extends SessionArtifact {
 }
 
 export interface BrowserAutomationConfig {
+  transport?: BrowserTransport;
   chromeProfile?: string | null;
   chromePath?: string | null;
   chromeCookiePath?: string | null;
@@ -177,7 +179,7 @@ export interface BrowserRunResult {
   tookMs: number;
   answerTokens: number;
   answerChars: number;
-  browserTransport?: "cdp";
+  browserTransport?: "cdp" | "playwright-mcp";
   chromePid?: number;
   chromePort?: number;
   chromeHost?: string;

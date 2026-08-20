@@ -76,6 +76,7 @@
     "markdansi": "0.3.3",
     "openai": "^7.4.0",
     "osc-progress": "^0.3.2",
+    "playwright-core": "1.63.0-alpha-2026-08-05",
     "qs": "^6.15.3",
     "shiki": "^4.4.2",
     "toasted-notifier": "^10.1.0",

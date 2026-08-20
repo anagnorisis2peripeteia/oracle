@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Browser: use the Playwright MCP Chrome extension when `PLAYWRIGHT_MCP_EXTENSION_TOKEN` or `~/.oracle/playwright-extension-token` exists. This path reuses the signed-in Chrome session through Playwright's direct extension relay. The saved token removes repeat approval prompts. Use `--browser-transport cdp` to keep the existing CDP path.
+
 ## 0.18.0 — 2026-08-14
 
 ### Changed
@@ -10,6 +16,7 @@
 ### Fixed
 
 - Browser: detect a disabled ChatGPT effort tier (e.g. an exhausted Pro allotment) before clicking it, and report the account's own reset notice instead of a misleading "selection unverified" failure. Thanks @enieuwy!
+
 ## 0.17.3 — 2026-08-13
 
 **Highlight:** browser-mode answers and recovery are reliable again — no more

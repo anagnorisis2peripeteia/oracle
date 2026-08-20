@@ -7,6 +7,7 @@ import type {
   BrowserArchiveMode,
   BrowserModelStrategy,
   BrowserResearchMode,
+  BrowserTransport,
 } from "./browser/types.js";
 import type { ThinkingTimeLevel, ModelOverridesConfig } from "./oracle/types.js";
 
@@ -19,6 +20,7 @@ export interface NotifyConfig {
 }
 
 export interface BrowserConfigDefaults {
+  transport?: BrowserTransport;
   chromeProfile?: string | null;
   chromePath?: string | null;
   chromeCookiePath?: string | null;

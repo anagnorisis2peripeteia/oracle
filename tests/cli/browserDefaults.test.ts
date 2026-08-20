@@ -52,6 +52,7 @@ describe("applyBrowserDefaultsFromConfig", () => {
     const options: BrowserDefaultsOptions = {};
     const config: UserConfig = {
       browser: {
+        transport: "playwright-mcp",
         chromePath: "/Applications/Comet.app/Contents/MacOS/Comet",
         chromeProfile: "Work",
         chromeCookiePath: "/tmp/cookies",
@@ -70,6 +71,7 @@ describe("applyBrowserDefaultsFromConfig", () => {
 
     applyBrowserDefaultsFromConfig(options, config, (_key) => "default");
 
+    expect(options.browserTransport).toBe("playwright-mcp");
     expect(options.browserChromePath).toBe("/Applications/Comet.app/Contents/MacOS/Comet");
     expect(options.browserChromeProfile).toBe("Work");
     expect(options.browserCookiePath).toBe("/tmp/cookies");

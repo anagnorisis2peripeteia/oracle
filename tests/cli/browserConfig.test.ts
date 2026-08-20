@@ -5,6 +5,7 @@ describe("buildBrowserConfig", () => {
   test("uses defaults when optional flags omitted", async () => {
     const config = await buildBrowserConfig({ model: "gpt-5.5-pro" });
     expect(config).toMatchObject({
+      transport: undefined,
       chromeProfile: "Default",
       chromePath: null,
       chromeCookiePath: null,
@@ -22,6 +23,12 @@ describe("buildBrowserConfig", () => {
       researchMode: "off",
       archiveConversations: undefined,
     });
+  });
+
+  test("forwards an explicit browser transport", async () => {
+    await expect(
+      buildBrowserConfig({ model: "gpt-5.5-pro", browserTransport: "playwright-mcp" }),
+    ).resolves.toMatchObject({ transport: "playwright-mcp" });
   });
 
   test("forwards configured manual-login cookie sync to browser sessions", async () => {

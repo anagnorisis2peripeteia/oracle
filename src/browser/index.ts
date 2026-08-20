@@ -3,6 +3,7 @@ import path from "node:path";
 import os from "node:os";
 import net from "node:net";
 import { resolveBrowserConfig } from "./config.js";
+import { resolveRequestedBrowserTransport, runPlaywrightMcpBrowserMode } from "./playwrightMcp.js";
 import { copyChromeProfile } from "./profileCopy.js";
 import type {
   BrowserRunOptions,
@@ -945,6 +946,10 @@ export async function runBrowserMode(options: BrowserRunOptions): Promise<Browse
   }
   if (logger.sessionLog === undefined && options.log?.sessionLog) {
     logger.sessionLog = options.log.sessionLog;
+  }
+  const browserTransport = resolveRequestedBrowserTransport(config.transport);
+  if (browserTransport === "playwright-mcp") {
+    return runPlaywrightMcpBrowserMode(promptText, attachments, config, logger, options);
   }
   const runtimeHintCb = options.runtimeHintCb;
   let lastTargetId: string | undefined;

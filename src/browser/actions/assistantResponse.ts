@@ -411,6 +411,32 @@ export async function waitForAssistantResponse(
   );
 }
 
+export async function waitForAssistantResponseByPolling(
+  Runtime: ChromeClient["Runtime"],
+  timeoutMs: number,
+  logger: BrowserLogger,
+  minTurnIndex?: number,
+  expectedConversationId?: string,
+): Promise<{
+  text: string;
+  html?: string;
+  meta: { turnId?: string | null; messageId?: string | null };
+}> {
+  logger("Waiting for ChatGPT response");
+  const completed = await pollAssistantCompletion(
+    Runtime,
+    timeoutMs,
+    minTurnIndex,
+    expectedConversationId,
+  );
+  if (completed) {
+    logger("Captured assistant response via snapshot polling");
+    return completed;
+  }
+  await logDomFailure(Runtime, logger, "assistant-response");
+  throw new Error(ASSISTANT_POLL_TIMEOUT_ERROR);
+}
+
 export async function readAssistantSnapshot(
   Runtime: ChromeClient["Runtime"],
   minTurnIndex?: number,

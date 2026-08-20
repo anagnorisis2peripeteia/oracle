@@ -130,6 +130,7 @@ interface CliOptions extends OptionValues {
   browserChromePath?: string;
   browserCookiePath?: string;
   browserAttachRunning?: boolean;
+  browserTransport?: "auto" | "cdp" | "playwright-mcp";
   chatgptUrl?: string;
   browserUrl?: string;
   browserTimeout?: string;
@@ -644,6 +645,12 @@ program
       "--browser-cookie-path <path>",
       "Explicit Chrome/Chromium cookie DB path for session reuse.",
     ),
+  )
+  .addOption(
+    new Option(
+      "--browser-transport <transport>",
+      "Browser connection: auto uses Playwright MCP when its extension token exists, otherwise CDP.",
+    ).choices(["auto", "cdp", "playwright-mcp"]),
   )
   .addOption(
     new Option(

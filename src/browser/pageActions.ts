@@ -19,6 +19,7 @@ export {
 } from "./actions/attachments.js";
 export {
   waitForAssistantResponse,
+  waitForAssistantResponseByPolling,
   readAssistantSnapshot,
   captureAssistantMarkdown,
   buildAssistantExtractorForTest,
